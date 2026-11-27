@@ -1,0 +1,6 @@
+{
+  "name": "Ağıllı Test",
+  "description": "5-11-ci siniflər üçün ağıllı riyaziyyat test platforması, sual bankı və Gemini AI ilə fərdi test tərtibi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
