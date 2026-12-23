@@ -1,10 +1,10 @@
-# Ağıllı Test
+# MathCheck
 
 [Azərbaycan dili](#azərbaycanca) · [English](#english) · [İnterfeys demosu / Interface demo](https://a-ll-test.vercel.app/) · [GitHub](https://github.com/namazovasenem/A-ll-test)
 
 ## Azərbaycanca
 
-**Ağıllı Test** 5–11-ci sinif şagirdləri üçün Azərbaycan dilində riyaziyyat məşq tətbiqinin prototipidir. Məqsəd şagirdin cəbr, həndəsə, statistika və ədədlər üzrə biliklərini yoxlamasına, cavabların izahına baxmasına və daha çox məşq tələb edən mövzuları müəyyənləşdirməsinə kömək etməkdir. Tətbiq müstəqil məşq, dərsdən sonra möhkəmləndirmə və imtahana hazırlıq üçün nəzərdə tutulub.
+**MathCheck** 5–11-ci sinif şagirdləri üçün Azərbaycan dilində riyaziyyat məşq tətbiqinin prototipidir. Məqsəd şagirdin cəbr, həndəsə, statistika və ədədlər üzrə biliklərini yoxlamasına, cavabların izahına baxmasına və daha çox məşq tələb edən mövzuları müəyyənləşdirməsinə kömək etməkdir. Tətbiq müstəqil məşq, dərsdən sonra möhkəmləndirmə və imtahana hazırlıq üçün nəzərdə tutulub.
 
 ### Təsdiqlənmiş funksiyalar
 
@@ -62,7 +62,7 @@ Konfiqurasiya tamamlandıqda naviqasiyadakı **Giriş** bölməsi Google ilə da
 
 ## English
 
-**Ağıllı Test** is a prototype mathematics practice app for students in grades 5–11, with an Azerbaijani-language interface. It helps students check their understanding of algebra, geometry, statistics, and numbers, review explanations, and identify topics that need more practice. It is designed for independent study, lesson reinforcement, and exam preparation.
+**MathCheck** is a prototype mathematics practice app for students in grades 5–11, with an Azerbaijani-language interface. It helps students check their understanding of algebra, geometry, statistics, and numbers, review explanations, and identify topics that need more practice. It is designed for independent study, lesson reinforcement, and exam preparation.
 
 ### Verified features
 

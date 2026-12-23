@@ -47,13 +47,13 @@ export function Navbar({
             <div className="w-9 h-9 rounded-xl bg-surface-low flex items-center justify-center overflow-hidden shrink-0">
               <ResilientImage
                 src="/src/assets/images/app_logo_mark_1795335008454.jpg"
-                alt="Ağıllı Test loqosu"
+                alt=""
                 className="w-9 h-9 object-cover"
-                fallbackLabel="AT"
+                fallbackLabel="MC"
               />
             </div>
             <span className="font-display text-lg lg:text-xl font-bold tracking-tight text-on-surface whitespace-nowrap shrink-0">
-              Ağıllı Test
+              MathCheck
             </span>
           </button>
 
