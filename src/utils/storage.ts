@@ -3,16 +3,18 @@ import { createInitialState } from "../data/seedData";
 
 const STORAGE_KEY = "agilli_test_state_v1";
 
-export function loadAppState(): AppState {
+function storageKey(uid?: string) {
+  return uid ? `${STORAGE_KEY}:google:${uid}` : STORAGE_KEY;
+}
+
+export function loadAppState(uid?: string, accountName?: string): AppState {
+  const fallback = createInitialState(accountName);
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(storageKey(uid));
     if (!raw) {
-      const initial = createInitialState();
-      saveAppState(initial);
-      return initial;
+      return fallback;
     }
     const parsed = JSON.parse(raw) as Partial<AppState>;
-    const fallback = createInitialState();
 
     if (
       !parsed ||
@@ -34,20 +36,20 @@ export function loadAppState(): AppState {
         : fallback.notifications,
     };
   } catch {
-    return createInitialState();
+    return fallback;
   }
 }
 
-export function saveAppState(state: AppState): void {
+export function saveAppState(state: AppState, uid?: string): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.localStorage.setItem(storageKey(uid), JSON.stringify(state));
   } catch {
     // Ignore storage quota errors gracefully
   }
 }
 
-export function resetAppState(): AppState {
-  const initial = createInitialState();
-  saveAppState(initial);
+export function resetAppState(uid?: string, accountName?: string): AppState {
+  const initial = createInitialState(accountName);
+  saveAppState(initial, uid);
   return initial;
 }

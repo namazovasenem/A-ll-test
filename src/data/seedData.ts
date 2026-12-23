@@ -831,21 +831,22 @@ export const SEED_ATTEMPTS: TestAttempt[] = [
   },
 ];
 
-export function createInitialState(): AppState {
+export function createInitialState(accountName?: string): AppState {
+  const isDemo = accountName === undefined;
   return {
     profile: {
-      name: "Ayan",
+      name: accountName ?? "Ayan",
       grade: 9,
-      rating: 1420,
-      lastRatingDelta: 35,
-      dailyCompleted: 3,
+      rating: isDemo ? 1420 : 0,
+      lastRatingDelta: isDemo ? 35 : 0,
+      dailyCompleted: isDemo ? 3 : 0,
       dailyGoal: 5,
-      streakDays: 6,
+      streakDays: isDemo ? 6 : 0,
     },
     questions: SEED_QUESTIONS,
     tests: SEED_TESTS,
-    attempts: SEED_ATTEMPTS,
-    notifications: [
+    attempts: isDemo ? SEED_ATTEMPTS : [],
+    notifications: isDemo ? [
       {
         id: "notif-1",
         title: "Yeni Təcili Tapşırıq",
@@ -862,6 +863,6 @@ export function createInitialState(): AppState {
         read: true,
         targetTestId: "test-funksiyalar-9",
       },
-    ],
+    ] : [],
   };
 }

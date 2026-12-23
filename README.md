@@ -47,6 +47,14 @@ GEMINI_API_KEY=your_gemini_api_key
 
 `npm run build` interfeysin fayllarını `dist/` qovluğuna yığır. Yığılmış interfeysi Express və API ilə birlikdə işə salmaq üçün `.env` faylında və ya terminal mühitində `NODE_ENV=production` təyin edin, sonra `npm start` əmrini icra edin.
 
+### Google ilə giriş
+
+Firebase konsolunda veb tətbiqi qeydiyyatdan keçirin, **Authentication → Sign-in method** bölməsində **Google** girişini aktivləşdirin və **Settings → Authorized domains** siyahısına saytın domenini əlavə edin. Yerli sınaq üçün `localhost` domenini də əlavə edin. [Firebase təlimatı](https://firebase.google.com/docs/auth/web/google-signin)
+
+Veb tətbiqin `apiKey`, `authDomain`, `projectId` və `appId` dəyərlərini [.env.example](.env.example) faylındakı müvafiq `VITE_FIREBASE_*` dəyişənlərinə uyğun olaraq yerli `.env` faylına və ya hostinqin yığım mühitinə əlavə edin. Bu dəyişənlər yığım zamanı oxunur. Dəyişiklikdən sonra saytı yenidən yığın və yayımlayın.
+
+Konfiqurasiya tamamlandıqda naviqasiyadakı **Giriş** bölməsi Google ilə daxil olmağı təklif edir. Qonaq kimi məşq etmək və profildə adı dəyişmək mümkündür. Hər Google hesabının nəticələri həmin brauzerdə qonaq nəticələrindən ayrı saxlanılır.
+
 ### 27 noyabr 2026 tarixli dəyişikliklər (UTC)
 
 - [`5ded10a`](https://github.com/namazovasenem/A-ll-test/commit/5ded10a239686a7ddd7d01f595142d773c131c50) ilkin Google AI Studio şablon sənədini əlavə etdi.
@@ -96,6 +104,14 @@ GEMINI_API_KEY=your_gemini_api_key
 ```
 
 `npm run build` writes the interface files to `dist/`. To serve the built interface with Express and the API, set `NODE_ENV=production` in `.env` or in your shell environment, then run `npm start`.
+
+### Google sign-in
+
+Register a web app in Firebase, enable **Google** under **Authentication → Sign-in method**, then add the site hostname under **Settings → Authorized domains**. Add `localhost` for local testing. [Firebase guide](https://firebase.google.com/docs/auth/web/google-signin)
+
+Set the web app's `apiKey`, `authDomain`, `projectId`, and `appId` in the corresponding `VITE_FIREBASE_*` variables from [.env.example](.env.example). Use the local `.env` file or the hosting provider's build environment. Rebuild and redeploy after changing those values.
+
+Once configured, the **Giriş** (Sign in) tab offers Google sign-in. Students can also practice as guests and edit their profile name. Each Google account's results are stored separately from guest results in that browser.
 
 ### Changes on 27 November 2026 (UTC)
 

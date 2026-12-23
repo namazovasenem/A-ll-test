@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { onAuthStateChanged, type Auth, type User } from "firebase/auth";
 import {
   ActiveTab,
   AppNotification,
@@ -11,6 +12,7 @@ import {
   UserProfile,
 } from "./types";
 import { loadAppState, resetAppState, saveAppState } from "./utils/storage";
+import { getGoogleAuth, googleSignInConfigured } from "./utils/googleAuth";
 import { Navbar } from "./components/Navbar";
 import { NotificationDrawer } from "./components/NotificationDrawer";
 import { DashboardView } from "./components/DashboardView";
@@ -18,10 +20,40 @@ import { QuestionBankView } from "./components/QuestionBankView";
 import { CreateTestView } from "./components/CreateTestView";
 import { ResultsView } from "./components/ResultsView";
 import { ProfileView } from "./components/ProfileView";
+import { GoogleAccountControls } from "./components/GoogleAccountControls";
 import { TestRunnerModal } from "./components/TestRunnerModal";
 
 export default function App() {
-  const [state, setState] = useState<AppState>(() => loadAppState());
+  return googleSignInConfigured ? <GoogleSession /> : <TestApp />;
+}
+
+function GoogleSession() {
+  const [auth] = useState(() => {
+    try {
+      return getGoogleAuth();
+    } catch (error) {
+      console.error("Could not initialize Google sign-in", error);
+      return null;
+    }
+  });
+  const [user, setUser] = useState<User | null>();
+
+  useEffect(() => {
+    if (auth) return onAuthStateChanged(auth, setUser, () => setUser(null));
+  }, [auth]);
+
+  if (!auth) return <TestApp />;
+  if (user === undefined) {
+    return <main role="status" className="p-6 text-sm text-secondary">Giriş yoxlanılır…</main>;
+  }
+
+  return <TestApp key={user ? `google:${user.uid}` : "guest"} auth={auth} user={user} />;
+}
+
+function TestApp({ auth, user = null }: { auth?: Auth; user?: User | null }) {
+  const uid = user?.uid;
+  const accountName = user ? user.displayName?.trim() || "Şagird" : undefined;
+  const [state, setState] = useState<AppState>(() => loadAppState(uid, accountName));
   const [activeTab, setActiveTab] = useState<ActiveTab>("testler");
   const [activeTest, setActiveTest] = useState<TestPackage | null>(null);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
@@ -31,8 +63,8 @@ export default function App() {
   }>({});
 
   useEffect(() => {
-    saveAppState(state);
-  }, [state]);
+    saveAppState(state, uid);
+  }, [state, uid]);
 
   const unreadCount = useMemo(
     () => state.notifications.filter((n) => !n.read).length,
@@ -98,7 +130,7 @@ export default function App() {
   };
 
   const handleResetAllData = () => {
-    const fresh = resetAppState();
+    const fresh = resetAppState(uid, accountName);
     setState(fresh);
   };
 
@@ -143,6 +175,7 @@ export default function App() {
         unreadCount={unreadCount}
         onOpenNotifications={() => setIsNotifOpen(true)}
         studentName={state.profile.name}
+        showSignIn={Boolean(auth && !user)}
       />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-8 pt-20 lg:pt-24 pb-24 lg:pb-12">
@@ -196,6 +229,7 @@ export default function App() {
             attempts={state.attempts}
             onUpdateProfile={handleUpdateProfile}
             onResetAllData={handleResetAllData}
+            accountControls={auth && <GoogleAccountControls auth={auth} user={user} />}
           />
         )}
       </main>

@@ -15,6 +15,7 @@ interface NavbarProps {
   unreadCount: number;
   onOpenNotifications: () => void;
   studentName: string;
+  showSignIn: boolean;
 }
 
 const DESKTOP_LINKS: Array<{ id: ActiveTab; label: string }> = [
@@ -30,6 +31,7 @@ export function Navbar({
   unreadCount,
   onOpenNotifications,
   studentName,
+  showSignIn,
 }: NavbarProps) {
   return (
     <>
@@ -73,7 +75,7 @@ export function Navbar({
                       : "text-secondary hover:text-on-surface"
                   }`}
                 >
-                  {link.label}
+                  {link.id === "profilim" && showSignIn ? "Giriş" : link.label}
                   {isActive && (
                     <span className="absolute left-0 right-0 -bottom-[1px] h-0.5 bg-primary-container rounded-full" />
                   )}
@@ -190,7 +192,7 @@ export function Navbar({
             }`}
           >
             <User className="w-5 h-5" />
-            <span className="text-[11px] leading-tight whitespace-nowrap">Profilim</span>
+            <span className="text-[11px] leading-tight whitespace-nowrap">{showSignIn ? "Giriş" : "Profilim"}</span>
           </button>
         </div>
       </nav>

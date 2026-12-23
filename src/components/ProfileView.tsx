@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Award, Check, RotateCcw, Save, Star, Trophy } from "lucide-react";
 import { Grade, TestAttempt, UserProfile } from "../types";
 import { ResilientImage } from "./ResilientImage";
@@ -8,6 +8,7 @@ interface ProfileViewProps {
   attempts: TestAttempt[];
   onUpdateProfile: (next: UserProfile) => void;
   onResetAllData: () => void;
+  accountControls?: ReactNode;
 }
 
 const GRADES: Grade[] = [5, 6, 7, 8, 9, 10, 11];
@@ -17,6 +18,7 @@ export function ProfileView({
   attempts,
   onUpdateProfile,
   onResetAllData,
+  accountControls,
 }: ProfileViewProps) {
   const [name, setName] = useState(profile.name);
   const [grade, setGrade] = useState<Grade>(profile.grade);
@@ -68,6 +70,8 @@ export function ProfileView({
           Şəxsi məlumatlarını, sinfini və gündəlik test hədəfini tənzimlə.
         </p>
       </div>
+
+      {accountControls}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <form
